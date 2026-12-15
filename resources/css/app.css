@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/livewire/src/Features/SupportPagination/views/*.blade.php';
+@source '../views';
+@source '../../app/Livewire';
+
+@theme {
+    --color-navy: #142B46;
+    --color-curiosity: #FFB547;
+    --color-cream: #F5EBDD;
+    --color-teal: #45B8A5;
+}
+
+@utility card {
+    border-radius: var(--radius-xl);
+    background: var(--color-white);
+    padding: calc(var(--spacing) * 5);
+    box-shadow: var(--shadow-sm);
+}
+
+@utility input {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    border: 1px solid color-mix(in srgb, var(--color-navy) 25%, transparent);
+    background: var(--color-white);
+    padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+}
+
+@utility btn {
+    border-radius: var(--radius-lg);
+    background: var(--color-curiosity);
+    color: var(--color-navy);
+    padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+    font-weight: 600;
+    cursor: pointer;
+}
