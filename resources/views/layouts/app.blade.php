@@ -15,10 +15,25 @@
         </div>
         <nav class="mt-4 space-y-1 lg:block" :class="open ? 'block' : 'hidden'">
             <x-nav-link route="dashboard">Dashboard</x-nav-link>
+            @can('edit-content')
+                <x-nav-link route="ideas">Idea Bank</x-nav-link>
+            @endcan
+            <x-nav-link route="contents.index" match="contents.*">All Contents</x-nav-link>
+            <x-nav-link route="scripts.index">Scripts</x-nav-link>
+            <x-nav-link route="storyboards.index">Storyboards</x-nav-link>
+            @can('edit-content')
+                <x-nav-link route="prompts">Prompt Library</x-nav-link>
+            @endcan
+            <x-nav-link route="brand.index">Brand Assets</x-nav-link>
+            <x-nav-link route="assets.index">Asset Manager</x-nav-link>
+            <x-nav-link route="production">Production Board</x-nav-link>
+            <x-nav-link route="quality.index">Quality Control</x-nav-link>
+            <x-nav-link route="approvals.index" match="approvals.*">Approval Center</x-nav-link>
             @can('manage-settings')
                 <p class="px-3 pt-4 text-xs uppercase text-white/60">Settings</p>
                 <x-nav-link route="settings.users">Pengguna</x-nav-link>
                 <x-nav-link route="settings.categories">Kategori</x-nav-link>
+                <x-nav-link route="settings.qc-checklist">Checklist QC</x-nav-link>
             @endcan
         </nav>
     </aside>
@@ -32,7 +47,17 @@
                 <button type="submit" class="text-sm underline">Keluar</button>
             </form>
         </header>
-        <main class="p-6">{{ $slot }}</main>
+        <main class="p-6">
+            @if (session('status'))
+                <p role="status" class="mb-4 rounded-lg bg-teal px-4 py-3 font-medium">{{ session('status') }}</p>
+            @endif
+            @if ($errors->any())
+                <ul role="alert" class="mb-4 rounded-lg bg-red-100 px-4 py-3 text-sm text-red-800">
+                    @foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach
+                </ul>
+            @endif
+            {{ $slot }}
+        </main>
     </div>
 </div>
 

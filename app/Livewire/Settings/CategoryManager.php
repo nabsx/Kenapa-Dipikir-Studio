@@ -3,6 +3,8 @@
 namespace App\Livewire\Settings;
 
 use App\Models\Category;
+use App\Models\Content;
+use App\Models\ContentIdea;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
@@ -64,7 +66,17 @@ class CategoryManager extends Component
     public function delete(int $id): void
     {
         Gate::authorize('manage-settings');
-        Category::findOrFail($id)->delete();
+        $category = Category::findOrFail($id);
+        $used = ContentIdea::withTrashed()->where('category_id', $category->id)->exists()
+            || Content::withTrashed()->where('category_id', $category->id)->exists();
+
+        if ($used) {
+            $this->dispatch('toast', message: 'Kategori sudah dipakai. Nonaktifkan saja.');
+
+            return;
+        }
+
+        $category->delete();
         $this->cancel();
         $this->dispatch('toast', message: 'Kategori dihapus.');
     }

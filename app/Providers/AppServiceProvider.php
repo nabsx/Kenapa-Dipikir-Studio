@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Enums\RoleName;
 use App\Http\Middleware\EnsureRole;
 use App\Http\Middleware\EnsureUserIsActive;
 use App\Models\User;
@@ -23,6 +24,12 @@ class AppServiceProvider extends ServiceProvider
 
         Gate::define('manage-users', fn (User $user) => $user->isOwner());
         Gate::define('manage-settings', fn (User $user) => $user->isOwner());
+        Gate::define('edit-content', fn (User $user) => $user->hasRole(RoleName::Owner, RoleName::Editor));
+        Gate::define('delete-content', fn (User $user) => $user->isOwner());
+        Gate::define('approve-script', fn (User $user) => $user->isOwner());
+        Gate::define('manage-brand', fn (User $user) => $user->isOwner());
+        Gate::define('perform-qc', fn (User $user) => $user->hasRole(RoleName::Owner, RoleName::Reviewer));
+        Gate::define('approve-content', fn (User $user) => $user->isOwner());
 
         // Agar middleware juga berlaku pada request lanjutan Livewire.
         Livewire::addPersistentMiddleware([EnsureUserIsActive::class, EnsureRole::class]);
