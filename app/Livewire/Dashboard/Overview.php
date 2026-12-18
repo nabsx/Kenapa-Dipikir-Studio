@@ -7,7 +7,10 @@ use App\Enums\ScriptStatus;
 use App\Models\ActivityLog;
 use App\Models\Content;
 use App\Models\ContentIdea;
+use App\Models\Publication;
 use App\Models\Script;
+use App\Enums\PublicationStatus;
+use App\Services\AnalyticsService;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
@@ -23,7 +26,12 @@ class Overview extends Component
             ->selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
         $count = fn (ContentStatus ...$statuses) => collect($statuses)->sum(fn ($s) => (int) $byStatus->get($s->value, 0));
 
+        $upcoming = Publication::whereHas('content')->where('publication_status', PublicationStatus::Scheduled->value)
+            ->where('scheduled_at', '>=', now());
+
         return view('livewire.dashboard.overview', [
+            'upcoming' => (clone $upcoming)->with('content')->orderBy('scheduled_at')->limit(5)->get(),
+            'performance' => app(AnalyticsService::class)->summary(),
             'stats' => [
                 'Ide konten' => ContentIdea::count(),
                 'Total video' => (int) $byStatus->sum(),
@@ -32,6 +40,7 @@ class Overview extends Component
                 'Dalam produksi' => $count(ContentStatus::PreProduction, ContentStatus::InProduction, ContentStatus::Rendering),
                 'Menunggu QC' => $count(ContentStatus::ReadyForQc),
                 'Menunggu approval' => $count(ContentStatus::ReadyForApproval),
+                'Jadwal publikasi' => (clone $upcoming)->count(),
             ],
             'overview' => collect(ContentStatus::cases())->map(fn ($s) => ['label' => $s->label(), 'total' => $count($s)]),
             'max' => max(1, (int) $byStatus->max()),

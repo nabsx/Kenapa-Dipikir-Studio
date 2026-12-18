@@ -6,7 +6,7 @@
     </div>
 
     <nav class="flex flex-wrap gap-2">
-        @foreach (['overview' => 'Overview', 'script' => 'Script', 'storyboard' => 'Storyboard', 'assets' => 'Assets', 'production' => 'Production', 'qc' => 'Quality Control', 'approval' => 'Approval', 'activity' => 'Activity Log'] as $key => $label)
+        @foreach (['overview' => 'Overview', 'script' => 'Script', 'storyboard' => 'Storyboard', 'assets' => 'Assets', 'production' => 'Production', 'qc' => 'Quality Control', 'approval' => 'Approval', 'publishing' => 'Publishing', 'activity' => 'Activity Log'] as $key => $label)
             <button type="button" wire:click="$set('tab', '{{ $key }}')"
                 @class(['rounded-lg px-3 py-2', 'bg-navy text-white' => $tab === $key, 'bg-white' => $tab !== $key])>{{ $label }}</button>
         @endforeach
@@ -24,6 +24,25 @@
         <livewire:quality.qc-checklist :content-id="$content->id" :key="'qc-'.$content->id" />
     @elseif ($tab === 'approval')
         <livewire:approvals.approval-review :content-id="$content->id" :key="'ap-'.$content->id" />
+    @elseif ($tab === 'publishing')
+        @php $publications = $content->publications()->get(); @endphp
+        <div class="card space-y-3">
+            <div class="flex items-center justify-between">
+                <h3 class="font-semibold">Publikasi</h3>
+                <a class="underline" href="{{ route('publishing.index', ['mode' => 'list']) }}">Buka Publishing Calendar</a>
+            </div>
+            <ul class="divide-y divide-navy/10 text-sm">
+                @forelse ($publications as $item)
+                    <li class="py-2" wire:key="cp-{{ $item->id }}">
+                        {{ $item->platform->label() }} · <strong>{{ $item->publication_status->label() }}</strong>
+                        @if ($item->scheduled_at) · jadwal {{ $item->scheduled_at->timezone('Asia/Jakarta')->format('d M Y H:i') }} WIB @endif
+                        @if ($item->platform_video_url) · <a class="underline" href="{{ $item->platform_video_url }}" target="_blank" rel="noopener noreferrer">Buka video</a> @endif
+                    </li>
+                @empty
+                    <li class="py-4 text-center">Belum ada publikasi. Konten yang sudah Approved bisa dijadwalkan di Publishing Calendar.</li>
+                @endforelse
+            </ul>
+        </div>
     @elseif ($tab === 'activity')
         <div class="card">
             <ul class="divide-y divide-navy/10 text-sm">

@@ -18,6 +18,11 @@ class ActivityLog extends Model
         return ['old_value' => 'array', 'new_value' => 'array', 'created_at' => 'datetime'];
     }
 
+    public function content(): BelongsTo
+    {
+        return $this->belongsTo(Content::class)->withTrashed();
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

@@ -5,6 +5,8 @@ use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\AssetFileController;
 use App\Http\Controllers\AssetUploadController;
 use App\Http\Controllers\BrandUploadController;
+use App\Livewire\ActivityLog\ActivityLogIndex;
+use App\Livewire\Analytics\AnalyticsDashboard;
 use App\Livewire\Approvals\ApprovalQueue;
 use App\Livewire\Assets\AssetList;
 use App\Livewire\Brand\BrandLibrary;
@@ -14,6 +16,7 @@ use App\Livewire\Dashboard\Overview;
 use App\Livewire\Ideas\IdeaBank;
 use App\Livewire\Production\ProductionBoard;
 use App\Livewire\Prompts\PromptLibrary;
+use App\Livewire\Publishing\PublishingCalendar;
 use App\Livewire\Quality\QcQueue;
 use App\Livewire\Scripts\ScriptIndex;
 use App\Livewire\Storyboards\StoryboardIndex;
@@ -46,6 +49,8 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::livewire('/assets', AssetList::class)->name('assets.index');
     Route::livewire('/brand', BrandLibrary::class)->name('brand.index');
     Route::livewire('/quality', QcQueue::class)->name('quality.index');
+    Route::livewire('/publishing', PublishingCalendar::class)->name('publishing.index');
+    Route::livewire('/analytics', AnalyticsDashboard::class)->name('analytics.index');
     Route::livewire('/approvals', ApprovalQueue::class)->name('approvals.index');
     Route::get('/approvals/{content}', fn (Content $content) => redirect()->route('contents.show', ['content' => $content, 'tab' => 'approval']))->name('approvals.show');
 
@@ -59,6 +64,10 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::middleware('role:owner,editor')->group(function () {
         Route::livewire('/ideas', IdeaBank::class)->name('ideas');
         Route::livewire('/prompts', PromptLibrary::class)->name('prompts');
+    });
+
+    Route::middleware('role:owner')->group(function () {
+        Route::livewire('/activity-log', ActivityLogIndex::class)->name('activity-log.index');
     });
 
     Route::middleware('role:owner')->prefix('settings')->name('settings.')->group(function () {

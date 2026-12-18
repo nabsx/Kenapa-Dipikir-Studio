@@ -71,6 +71,16 @@ class Content extends Model
         return $this->hasMany(ProductionTask::class);
     }
 
+    public function publications(): HasMany
+    {
+        return $this->hasMany(Publication::class)->orderByRaw('scheduled_at is null')->orderBy('scheduled_at')->orderBy('id');
+    }
+
+    public function analytics(): HasMany
+    {
+        return $this->hasMany(ContentAnalytics::class)->orderByDesc('recorded_at')->orderByDesc('id');
+    }
+
     public function qcReviews(): HasMany
     {
         return $this->hasMany(QcReview::class)->orderByDesc('round');

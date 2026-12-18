@@ -25,5 +25,28 @@
                 @endforelse
             </ul>
         </section>
+        <section class="card">
+            <h2 class="font-semibold">Upcoming Publishing</h2>
+            <ul class="divide-y divide-navy/10 text-sm">
+                @forelse ($upcoming as $item)
+                    <li class="py-2" wire:key="up-{{ $item->id }}">
+                        {{ $item->scheduled_at->timezone('Asia/Jakarta')->format('d M H:i') }} WIB · {{ $item->content->content_code }} {{ $item->content->title }} · {{ $item->platform->label() }}
+                    </li>
+                @empty
+                    <li class="py-4 text-center">Belum ada jadwal publikasi.</li>
+                @endforelse
+            </ul>
+        </section>
+        <section class="card">
+            <h2 class="font-semibold">Performance Overview</h2>
+            @if ($performance['videos'] === 0)
+                <p class="py-4 text-center text-sm">Belum ada data analytics.</p>
+            @else
+                <p class="text-sm">{{ $performance['videos'] }} video dengan data</p>
+                <p class="text-2xl font-bold">{{ number_format($performance['views'], 0, ',', '.') }} <span class="text-sm font-normal">views</span></p>
+                <p class="text-sm">Engagement {{ number_format($performance['engagement'], 0, ',', '.') }}</p>
+                <p class="mt-2 text-sm">Terbaik: {{ $performance['best']['content']->title }} ({{ number_format($performance['best']['views'], 0, ',', '.') }} views)</p>
+            @endif
+        </section>
     </div>
 </div>

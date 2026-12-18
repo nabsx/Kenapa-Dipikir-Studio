@@ -446,7 +446,7 @@ class QualityPhaseTest extends TestCase
         $text = $template->item;
         $template->delete();
 
-        $this->assertSame($text, $review->results()->first()->checklist_item);
+        $this->assertTrue($review->results()->where('checklist_item', $text)->whereNull('template_id')->exists());
         $this->assertSame(20, $review->results()->count());
     }
 }

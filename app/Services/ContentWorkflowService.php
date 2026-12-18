@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\DB;
 /**
  * Satu-satunya tempat status konten diubah.
  * Transisi QC dan approval (aturan 'system') hanya boleh lewat QcService dan ApprovalService,
- * yang memeriksa checklist, peran, dan catatan. Publikasi ditambahkan di Phase 5.
+ * yang memeriksa checklist, peran, dan catatan. Konten menjadi Published lewat PublicationService.
  */
 class ContentWorkflowService
 {
@@ -33,7 +33,7 @@ class ContentWorkflowService
         'revision' => ['in_production' => 'staff', 'rendering' => 'staff'],
         'ready_for_qc' => ['rendering' => 'owner', 'ready_for_approval' => 'system', 'revision' => 'system'],
         'ready_for_approval' => ['approved' => 'system', 'revision' => 'system', 'ready_for_qc' => 'system'],
-        'approved' => ['ready_for_approval' => 'system', 'ready_for_qc' => 'system'],
+        'approved' => ['ready_for_approval' => 'system', 'ready_for_qc' => 'system', 'published' => 'system'],
     ];
 
     public function __construct(private ActivityLogger $logger) {}

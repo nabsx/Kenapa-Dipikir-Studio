@@ -30,6 +30,9 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('manage-brand', fn (User $user) => $user->isOwner());
         Gate::define('perform-qc', fn (User $user) => $user->hasRole(RoleName::Owner, RoleName::Reviewer));
         Gate::define('approve-content', fn (User $user) => $user->isOwner());
+        Gate::define('manage-publishing', fn (User $user) => $user->hasRole(RoleName::Owner, RoleName::Publisher));
+        Gate::define('manage-analytics', fn (User $user) => $user->hasRole(RoleName::Owner, RoleName::Publisher));
+        Gate::define('view-activity-log', fn (User $user) => $user->isOwner());
 
         // Agar middleware juga berlaku pada request lanjutan Livewire.
         Livewire::addPersistentMiddleware([EnsureUserIsActive::class, EnsureRole::class]);

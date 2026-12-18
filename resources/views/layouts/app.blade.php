@@ -29,6 +29,11 @@
             <x-nav-link route="production">Production Board</x-nav-link>
             <x-nav-link route="quality.index">Quality Control</x-nav-link>
             <x-nav-link route="approvals.index" match="approvals.*">Approval Center</x-nav-link>
+            <x-nav-link route="publishing.index">Publishing Calendar</x-nav-link>
+            <x-nav-link route="analytics.index">Analytics</x-nav-link>
+            @can('view-activity-log')
+                <x-nav-link route="activity-log.index">Activity Log</x-nav-link>
+            @endcan
             @can('manage-settings')
                 <p class="px-3 pt-4 text-xs uppercase text-white/60">Settings</p>
                 <x-nav-link route="settings.users">Pengguna</x-nav-link>
