@@ -14,31 +14,31 @@
             <button type="button" class="lg:hidden" x-on:click="open = !open" aria-label="Buka menu">&#9776;</button>
         </div>
         <nav class="mt-4 space-y-1 lg:block" :class="open ? 'block' : 'hidden'">
-            <x-nav-link route="dashboard">Dashboard</x-nav-link>
+            <x-nav-link route="dashboard" icon="dashboard">Dashboard</x-nav-link>
             @can('edit-content')
-                <x-nav-link route="ideas">Idea Bank</x-nav-link>
+                <x-nav-link route="ideas" icon="ideas">Idea Bank</x-nav-link>
             @endcan
-            <x-nav-link route="contents.index" match="contents.*">All Contents</x-nav-link>
-            <x-nav-link route="scripts.index">Scripts</x-nav-link>
-            <x-nav-link route="storyboards.index">Storyboards</x-nav-link>
+            <x-nav-link route="contents.index" icon="contents" match="contents.*">All Contents</x-nav-link>
+            <x-nav-link route="scripts.index" icon="scripts">Scripts</x-nav-link>
+            <x-nav-link route="storyboards.index" icon="storyboards">Storyboards</x-nav-link>
             @can('edit-content')
-                <x-nav-link route="prompts">Prompt Library</x-nav-link>
+                <x-nav-link route="prompts" icon="prompts">Prompt Library</x-nav-link>
             @endcan
-            <x-nav-link route="brand.index">Brand Assets</x-nav-link>
-            <x-nav-link route="assets.index">Asset Manager</x-nav-link>
-            <x-nav-link route="production">Production Board</x-nav-link>
-            <x-nav-link route="quality.index">Quality Control</x-nav-link>
-            <x-nav-link route="approvals.index" match="approvals.*">Approval Center</x-nav-link>
-            <x-nav-link route="publishing.index">Publishing Calendar</x-nav-link>
-            <x-nav-link route="analytics.index">Analytics</x-nav-link>
+            <x-nav-link route="brand.index" icon="brand">Brand Assets</x-nav-link>
+            <x-nav-link route="assets.index" icon="assets">Asset Manager</x-nav-link>
+            <x-nav-link route="production" icon="production">Production Board</x-nav-link>
+            <x-nav-link route="quality.index" icon="quality">Quality Control</x-nav-link>
+            <x-nav-link route="approvals.index" icon="approval" match="approvals.*">Approval Center</x-nav-link>
+            <x-nav-link route="publishing.index" icon="publishing">Publishing Calendar</x-nav-link>
+            <x-nav-link route="analytics.index" icon="analytics">Analytics</x-nav-link>
             @can('view-activity-log')
-                <x-nav-link route="activity-log.index">Activity Log</x-nav-link>
+                <x-nav-link route="activity-log.index" icon="activity">Activity Log</x-nav-link>
             @endcan
             @can('manage-settings')
-                <p class="px-3 pt-4 text-xs uppercase text-white/60">Settings</p>
-                <x-nav-link route="settings.users">Pengguna</x-nav-link>
-                <x-nav-link route="settings.categories">Kategori</x-nav-link>
-                <x-nav-link route="settings.qc-checklist">Checklist QC</x-nav-link>
+                <p class="flex items-center gap-2 px-3 pt-4 text-xs uppercase text-white/60"><x-icon name="settings" class="h-4 w-4" /> Settings</p>
+                <x-nav-link route="settings.users" icon="users">Pengguna</x-nav-link>
+                <x-nav-link route="settings.categories" icon="tag">Kategori</x-nav-link>
+                <x-nav-link route="settings.qc-checklist" icon="checklist">Checklist QC</x-nav-link>
             @endcan
         </nav>
     </aside>

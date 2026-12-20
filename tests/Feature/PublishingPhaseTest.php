@@ -114,7 +114,7 @@ class PublishingPhaseTest extends TestCase
         $service = app(PublicationService::class);
 
         $this->rejected(fn () => $service->create($content, $this->data(['status' => PublicationStatus::Scheduled]), $this->publisher), 'Scheduled tanpa jadwal');
-        $this->rejected(fn () => $service->create($content, $this->publishedData() + ['platform_video_url' => null], $this->publisher), 'Published tanpa URL');
+        $this->rejected(fn () => $service->create($content, array_merge($this->publishedData(), ['platform_video_url' => null]), $this->publisher), 'Published tanpa URL');
         $this->rejected(fn () => $service->create($content, array_merge($this->publishedData(), ['platform_video_url' => 'javascript:alert(1)']), $this->publisher), 'URL berbahaya');
         $this->rejected(fn () => $service->create($content, array_merge($this->publishedData(), ['platform_video_url' => 'ftp://x.test/a']), $this->publisher), 'skema bukan http');
         $this->rejected(fn () => $service->create($content, array_merge($this->publishedData(), ['published_at' => now()->addDay()]), $this->publisher), 'waktu terbit masa depan');
@@ -232,9 +232,9 @@ class PublishingPhaseTest extends TestCase
         $yesterday = now('Asia/Jakarta')->subDay()->format('Y-m-d');
         $today = now('Asia/Jakarta')->format('Y-m-d');
 
-        $svc->record($base + ['platform' => 'youtube_shorts', 'views' => 100, 'recorded_at' => $yesterday], $this->publisher);
-        $svc->record($base + ['platform' => 'youtube_shorts', 'views' => 250, 'recorded_at' => $today, 'likes' => 20, 'comments' => 5, 'shares' => 5], $this->publisher);
-        $svc->record($base + ['platform' => 'tiktok', 'views' => 40, 'recorded_at' => $today], $this->publisher);
+        $svc->record(array_merge($base, ['platform' => 'youtube_shorts', 'views' => 100, 'recorded_at' => $yesterday]), $this->publisher);
+        $svc->record(array_merge($base, ['platform' => 'youtube_shorts', 'views' => 250, 'recorded_at' => $today, 'likes' => 20, 'comments' => 5, 'shares' => 5]), $this->publisher);
+        $svc->record(array_merge($base, ['platform' => 'tiktok', 'views' => 40, 'recorded_at' => $today]), $this->publisher);
 
         $summary = $svc->summary();
         $this->assertSame(1, $summary['videos']);
@@ -335,7 +335,7 @@ class PublishingPhaseTest extends TestCase
         Livewire::actingAs($this->owner)->test(ActivityLogIndex::class)
             ->assertSee('publication.created')
             ->set('group', 'publication')->assertSee('publication.created')
-            ->set('group', 'qc')->assertDontSee('publication.created')
+            ->set('group', 'content')->assertDontSee('publication.created')->assertSee('content.created')
             ->set('group', 'drop table')->assertOk()
             ->set('group', '')->set('search', $content->content_code)->assertSee('publication.created')
             ->set('search', 'tidak-ada-yang-cocok')->assertSee('Tidak ada aktivitas yang cocok')
