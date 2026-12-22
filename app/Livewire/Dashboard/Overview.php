@@ -16,7 +16,7 @@ use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
-#[Layout('layouts.app')]
+#[Layout('layouts.app', ['subtitle' => 'Pantau status pipeline produksi video dan aktivitas tim terkini.'])]
 #[Title('Dashboard')]
 class Overview extends Component
 {
@@ -44,7 +44,13 @@ class Overview extends Component
             ],
             'overview' => collect(ContentStatus::cases())->map(fn ($s) => ['label' => $s->label(), 'total' => $count($s)]),
             'max' => max(1, (int) $byStatus->max()),
-            'activities' => ActivityLog::with('user')->latest('created_at')->orderByDesc('id')->limit(10)->get(),
+            'activities' => ActivityLog::with(['user', 'content:id,content_code'])->latest('created_at')->orderByDesc('id')->limit(10)->get(),
+            'stages' => [
+                'Perencanaan' => $count(ContentStatus::Planning, ContentStatus::ScriptApproved),
+                'Produksi' => $count(ContentStatus::PreProduction, ContentStatus::InProduction, ContentStatus::Rendering, ContentStatus::Revision),
+                'Review & QC' => $count(ContentStatus::ReadyForQc, ContentStatus::ReadyForApproval, ContentStatus::Approved),
+                'Published' => $count(ContentStatus::Published),
+            ],
         ]);
     }
 }

@@ -26,7 +26,7 @@ class ScriptEditor extends Component
 
     public string $title = '';
 
-    public string $hook = '';
+    public string $hookText = '';
 
     public string $voiceStyle = '';
 
@@ -43,7 +43,7 @@ class ScriptEditor extends Component
         $this->content = $content;
         $latest = $content->scripts()->orderByDesc('version')->first();
         $this->title = $latest?->title ?? $content->title;
-        $this->hook = $latest?->hook ?? $content->hook ?? '';
+        $this->hookText = $latest?->hook ?? $content->hook ?? '';
         $this->voiceStyle = $latest?->voice_style ?? '';
         $this->scriptText = $latest?->script_text ?? '';
         $this->rememberBase($latest);
@@ -75,7 +75,7 @@ class ScriptEditor extends Component
     {
         $this->validate([
             'title' => ['required', 'string', 'max:200'],
-            'hook' => ['nullable', 'string', 'max:5000'],
+            'hookText' => ['nullable', 'string', 'max:5000'],
             'voiceStyle' => ['nullable', 'string', 'max:150'],
             'scriptText' => ['required', 'string', 'max:30000'],
         ]);
@@ -84,7 +84,7 @@ class ScriptEditor extends Component
             $script = $service->saveDraft($this->content, [
                 'title' => $this->title,
                 'script_text' => $this->scriptText,
-                'hook' => $this->hook,
+                'hook' => $this->hookText,
                 'voice_style' => $this->voiceStyle,
             ], $this->baseId, $this->baseLock, $autosave);
         } catch (DomainException $e) {
@@ -159,7 +159,7 @@ class ScriptEditor extends Component
         Gate::authorize('edit-content');
         $script = $this->content->scripts()->findOrFail($id);
         $this->title = $script->title;
-        $this->hook = $script->hook ?? '';
+        $this->hookText = $script->hook ?? '';
         $this->voiceStyle = $script->voice_style ?? '';
         $this->scriptText = $script->script_text;
         $this->notice = "Teks v{$script->version} dimuat. Klik Simpan untuk memakainya.";

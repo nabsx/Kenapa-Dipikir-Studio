@@ -6,7 +6,7 @@
         </p>
         <fieldset class="space-y-3" @cannot('edit-content') disabled @endcannot>
             <x-field label="Judul" name="title"><input class="input" wire:model="title"></x-field>
-            <x-field label="Hook" name="hook"><textarea class="input" rows="2" wire:model="hook"></textarea></x-field>
+            <x-field label="Hook" name="hookText"><textarea class="input" rows="2" wire:model="hookText"></textarea></x-field>
             <x-field label="Gaya suara" name="voiceStyle"><input class="input" wire:model="voiceStyle"></x-field>
             <x-field :label="$scriptLabel" name="scriptText">
                 <textarea class="input font-mono" rows="14" wire:model.live.debounce.2000ms="scriptText"></textarea>

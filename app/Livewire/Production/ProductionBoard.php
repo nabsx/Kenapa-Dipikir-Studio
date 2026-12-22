@@ -24,9 +24,8 @@ class ProductionBoard extends Component
     public string $filterCategory = '';
 
     /**
-     * Handler wire:sort dengan grup: ($item, $position, $group).
-     * Livewire tidak selalu mengirim $group (mis. saat kartu hanya diurutkan ulang di kolom yang sama);
-     * jika kosong, dipakai kolom kartu saat ini.
+     * Dipanggil dari seret-dan-lepas di papan (Alpine, lihat view): ($item, $position, $group).
+     * $group = kolom tujuan; jika kosong dipakai kolom kartu saat ini.
      */
     public function sortCard($item, $position, $group = null): void
     {
@@ -56,7 +55,7 @@ class ProductionBoard extends Component
         try {
             app(ContentWorkflowService::class)->place(Content::findOrFail($id), $target, $position, auth()->user());
         } catch (DomainException $e) {
-            $this->dispatch('toast', message: $e->getMessage());
+            $this->dispatch('toast', message: $e->getMessage(), type: 'error');
         }
     }
 

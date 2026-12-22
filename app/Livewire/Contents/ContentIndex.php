@@ -12,6 +12,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Gate;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -21,6 +22,7 @@ class ContentIndex extends Component
 {
     use ValidatesContent, WithPagination;
 
+    #[Url(as: 'q', except: '')]
     public string $search = '';
 
     public string $filterCategory = '';
@@ -35,6 +37,14 @@ class ContentIndex extends Component
     {
         if (in_array($property, ['search', 'filterCategory', 'filterStatus'], true)) {
             $this->resetPage();
+        }
+    }
+
+    /** Tautan "Buat Konten" di header membuka form langsung (?buat=1). */
+    public function mount(): void
+    {
+        if (request()->boolean('buat') && Gate::allows('edit-content')) {
+            $this->create();
         }
     }
 

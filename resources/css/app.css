@@ -7,31 +7,164 @@
 
 @theme {
     --color-navy: #142B46;
+    --color-navy-700: #1d3b5d;
     --color-curiosity: #FFB547;
     --color-cream: #F5EBDD;
     --color-teal: #45B8A5;
+    --color-teal-dark: #2b8777;
+    --color-side: #13233A;
+    --color-side-hi: #1E3A5F;
+    --color-side-text: #D5E3FF;
+    --color-primary: #022448;
+    --color-accent: #D97707;
+    --color-ok: #0D7A5F;
+    --color-ok-bg: #E6F5F0;
+    --color-warn-bg: #FEF3C7;
+    --color-warn-text: #78350F;
+    --color-page: #F8F7F4;
+    --color-line: #E2E0DA;
+    --color-mute: #43474E;
+    --color-soft: #F4F3F7;
+    --color-soft-2: #EEEDF1;
+    --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
+/* ---------- Komponen dasar ---------- */
+
 @utility card {
-    border-radius: var(--radius-xl);
+    border-radius: 0.75rem;
     background: var(--color-white);
     padding: calc(var(--spacing) * 5);
-    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-line);
 }
 
 @utility input {
     width: 100%;
     border-radius: var(--radius-lg);
-    border: 1px solid color-mix(in srgb, var(--color-navy) 25%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-navy) 22%, transparent);
     background: var(--color-white);
     padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+    transition: border-color .15s, box-shadow .15s;
+
+    &:focus {
+        outline: none;
+        border-color: var(--color-teal);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-teal) 28%, transparent);
+    }
+
+    &:disabled {
+        background: color-mix(in srgb, var(--color-navy) 5%, white);
+        cursor: not-allowed;
+    }
 }
 
 @utility btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--spacing) * 2);
     border-radius: var(--radius-lg);
     background: var(--color-curiosity);
     color: var(--color-navy);
     padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
     font-weight: 600;
     cursor: pointer;
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--color-navy) 15%, transparent);
+    transition: filter .15s, transform .05s;
+
+    &:hover { filter: brightness(.96); }
+    &:active { transform: translateY(1px); }
+    &:disabled { opacity: .55; cursor: not-allowed; }
 }
+
+@utility btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    border-radius: var(--radius-lg);
+    border: 1px solid color-mix(in srgb, var(--color-navy) 25%, transparent);
+    background: var(--color-white);
+    padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+    font-weight: 500;
+    cursor: pointer;
+
+    &:hover { background: color-mix(in srgb, var(--color-navy) 5%, white); }
+    &:disabled { opacity: .55; cursor: not-allowed; }
+}
+
+@utility badge {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 1);
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--color-navy) 8%, transparent);
+    padding: 0.125rem 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+}
+
+/* ---------- Gaya dasar untuk markup yang sudah ada ---------- */
+
+@layer base {
+    html { scroll-behavior: smooth; }
+
+    :focus-visible {
+        outline: 2px solid var(--color-curiosity);
+        outline-offset: 2px;
+    }
+
+    [x-cloak] { display: none !important; }
+
+    main h2 { font-size: 1.0625rem; letter-spacing: -0.01em; }
+
+    main label > .input,
+    main label > textarea,
+    main label > select { margin-top: 0.25rem; }
+
+    main label { color: color-mix(in srgb, var(--color-navy) 85%, transparent); font-weight: 500; }
+
+    main table { border-collapse: collapse; width: 100%; }
+
+    main thead th {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.6875rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: color-mix(in srgb, var(--color-navy) 60%, transparent);
+    }
+
+    main tbody td { padding: 0.625rem 0.75rem; }
+
+    main tbody tr { transition: background-color .1s; }
+    main tbody tr:hover { background: color-mix(in srgb, var(--color-navy) 3%, transparent); }
+
+    main a.underline,
+    main button.underline {
+        text-decoration-color: color-mix(in srgb, var(--color-teal) 70%, transparent);
+        text-underline-offset: 3px;
+        cursor: pointer;
+    }
+
+    main a.underline:hover,
+    main button.underline:hover { color: var(--color-teal-dark); }
+
+    button:disabled { cursor: not-allowed; }
+
+    select.input { cursor: pointer; }
+}
+
+/* ---------- Production Board: seret dan lepas ---------- */
+
+.kdp-drop-before { box-shadow: 0 -4px 0 -1px var(--color-curiosity); }
+.kdp-drop-end { box-shadow: inset 0 -4px 0 -1px var(--color-curiosity); }
+
+/* Scrollbar tipis untuk sidebar gelap */
+.kdp-scroll { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.25) transparent; }
+.kdp-scroll::-webkit-scrollbar { width: 6px; }
+.kdp-scroll::-webkit-scrollbar-track { background: transparent; }
+.kdp-scroll::-webkit-scrollbar-thumb { background: rgb(255 255 255 / 0.2); border-radius: 9999px; }
+.kdp-scroll::-webkit-scrollbar-thumb:hover { background: rgb(255 255 255 / 0.4); }
