@@ -69,7 +69,7 @@
                     <span class="flex-1">{{ $column['status']->label() }}</span>
                     <span class="rounded-full bg-navy/10 px-2 text-xs leading-5">{{ $column['total'] }}</span>
                 </h2>
-                <ul class="min-h-24 space-y-2 rounded-xl bg-navy/5 p-2 transition-shadow"
+                <ul class="kdp-board-col min-h-24 max-h-[calc(100vh-16rem)] space-y-2 overflow-y-auto overscroll-contain rounded-xl bg-navy/5 p-2 transition-shadow"
                     :class="dragId !== null && ok('{{ $value }}') ? (over === '{{ $value }}' ? 'ring-2 ring-curiosity bg-curiosity/10' : 'ring-2 ring-teal/50') : ''"
                     @if ($canDrag)
                         x-on:dragover="over_($event, '{{ $value }}')"

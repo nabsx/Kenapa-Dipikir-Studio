@@ -48,3 +48,7 @@ Belum dijalankan di Laravel; tampilan hanya diperiksa statis (CSS terkompilasi, 
 - public/images/{logo,logo-login,favicon,apple-touch-icon}.png dan public/favicon.ico dibuat dari logo maskot.
 - layouts/app.blade.php dan components/guest-layout.blade.php memakai logo + favicon.
 - deploy.sh, .env.production.example, README-DEPLOY.md: taruh di root proyek, lalu chmod +x deploy.sh.
+
+## Papan produksi: tinggi kolom dibatasi
+Tiap kolom setinggi layar maksimal dan punya scroll vertikal sendiri, jadi scrollbar horizontal
+selalu terlihat dan kolom Published tidak memanjang. (production-board.blade.php, app.css)

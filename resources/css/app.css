@@ -168,3 +168,8 @@
 .kdp-scroll::-webkit-scrollbar-track { background: transparent; }
 .kdp-scroll::-webkit-scrollbar-thumb { background: rgb(255 255 255 / 0.2); border-radius: 9999px; }
 .kdp-scroll::-webkit-scrollbar-thumb:hover { background: rgb(255 255 255 / 0.4); }
+
+/* Kolom papan: scroll vertikal sendiri, scrollbar tipis */
+.kdp-board-col { scrollbar-width: thin; scrollbar-color: rgb(20 43 70 / 0.25) transparent; }
+.kdp-board-col::-webkit-scrollbar { width: 6px; }
+.kdp-board-col::-webkit-scrollbar-thumb { background: rgb(20 43 70 / 0.2); border-radius: 9999px; }
