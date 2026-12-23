@@ -52,3 +52,9 @@ Belum dijalankan di Laravel; tampilan hanya diperiksa statis (CSS terkompilasi, 
 ## Papan produksi: tinggi kolom dibatasi
 Tiap kolom setinggi layar maksimal dan punya scroll vertikal sendiri, jadi scrollbar horizontal
 selalu terlihat dan kolom Published tidak memanjang. (production-board.blade.php, app.css)
+
+## All Contents (desain mockup)
+- resources/views/livewire/contents/content-index.blade.php, app/Livewire/Contents/ContentIndex.php:
+  chip status dengan jumlah, pencarian + kategori, tabel dengan badge status/prioritas, ringkasan
+  "Menampilkan x-y dari n", tombol Reset Filter. Pilih-semua/bulk dan tombol opsi baris dari mockup
+  tidak dibuat (belum ada aksinya).

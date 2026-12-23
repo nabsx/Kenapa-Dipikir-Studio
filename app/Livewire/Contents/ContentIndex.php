@@ -63,14 +63,28 @@ class ContentIndex extends Component
         return $this->redirectRoute('contents.show', $service->create($this->validatedContent()));
     }
 
+    public function resetFilters(): void
+    {
+        $this->reset('search', 'filterCategory', 'filterStatus');
+        $this->resetPage();
+    }
+
     public function render(): View
     {
+        // Pencarian + kategori berlaku untuk daftar dan hitungan chip status; status hanya untuk daftar.
+        $scoped = fn () => Content::query()
+            ->when($this->search !== '', fn ($q) => $q->where(fn ($w) => $w
+                ->where('title', 'like', "%{$this->search}%")
+                ->orWhere('content_code', 'like', "%{$this->search}%")))
+            ->when($this->filterCategory !== '', fn ($q) => $q->where('category_id', $this->filterCategory));
+
+        $statusCounts = $scoped()->toBase()->whereNull('deleted_at')
+            ->selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
+
         return view('livewire.contents.content-index', [
-            'contents' => Content::with('category')
-                ->when($this->search !== '', fn ($q) => $q->where(fn ($w) => $w
-                    ->where('title', 'like', "%{$this->search}%")
-                    ->orWhere('content_code', 'like', "%{$this->search}%")))
-                ->when($this->filterCategory !== '', fn ($q) => $q->where('category_id', $this->filterCategory))
+            'statusCounts' => $statusCounts,
+            'allCount' => (int) $statusCounts->sum(),
+            'contents' => $scoped()->with('category')
                 ->when($this->filterStatus !== '', fn ($q) => $q->where('status', $this->filterStatus))
                 ->latest()->orderByDesc('id')->paginate(12),
             'categories' => Category::orderBy('name')->get(),
